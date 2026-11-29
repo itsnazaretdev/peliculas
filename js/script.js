@@ -52,3 +52,17 @@ const menu = document.querySelector(".menu");
 btnMenu.addEventListener("click", () => {
   menu.classList.toggle("abierto");
 });
+
+//Click en el botón y dataset para cambiar data-bs-theme del html, porque Bootstrap cambia todos los colores según ese atributo
+const btnTema = document.querySelector(".btn-tema");
+const html = document.querySelector("html");
+
+btnTema.addEventListener("click", () => {
+  if (html.dataset.bsTheme === "dark") {
+    html.dataset.bsTheme = "light";
+    btnTema.textContent = "🌙";
+  } else {
+    html.dataset.bsTheme = "dark";
+    btnTema.textContent = "☀️";
+  }
+});
