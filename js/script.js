@@ -72,12 +72,12 @@ function seriesFiltradas() {
       break
 
     case "estreno-desc": 
-            respuestaApiCopia.sort((a, b) => (b.premiered ?? "").localeCompare(a.premiered ?? ""))
-        break
+        respuestaApiCopia.sort((a, b) => (b.premiered ?? "").localeCompare(a.premiered ?? ""))
+      break
   
     case "estreno-asc": 
-    respuestaApiCopia.sort((a, b) => (a.premiered ?? "").localeCompare(b.premiered ?? ""))
-
+        respuestaApiCopia.sort((a, b) => (a.premiered ?? "").localeCompare(b.premiered ?? ""))
+      break
     default:
       break;
   }
@@ -100,11 +100,11 @@ function renderizarPelis() {
     const li = document.createElement("li");
     li.classList.add("col");
     li.innerHTML = `
-      <article class="tarjeta-serie card h-100 bg-body-tertiary retro" data-id="${serie.id}" tabindex="0">
+      <article class="tarjeta-serie card h-100" data-id="${serie.id}" tabindex="0">
         <div class="position-relative">
           <img class="poster card-img-top" src="${poster}" alt="Póster de ${serie.name}" loading="lazy">
-          <span class="badge text-bg-warning border border-dark position-absolute bottom-0 start-0 m-2 font-pantalla fs-6">★ ${nota}</span>
-          <button class="btn-fav btn btn-light border-dark rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
+          <span class="badge fondo-mostaza position-absolute bottom-0 start-0 m-2">★ ${nota}</span>
+          <button class="btn-fav btn btn-light rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
         </div>
         <div class="card-body p-2">
           <h3 class="card-title fs-6 mb-1">${serie.name}</h3>
@@ -171,3 +171,9 @@ btnTema.addEventListener("click", () => {
 
 
 cargarSeries();
+
+//-----------------FUNCION MODAL-------------------
+function crearModal() {
+
+  
+}

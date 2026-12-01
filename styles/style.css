@@ -1,81 +1,62 @@
-/* =====================================================
-   MARATÓN · Estilos propios (retro años 70-80)
-   Todo lo demás se hace con clases de Bootstrap 5.
-   ===================================================== */
-
 /* ---------- PALETA ---------- */
-/* Decisión: redefinir las variables de Bootstrap en :root, porque así sus
-   clases (text-primary, bg-body-tertiary, badge, card, alert...) usan mi
-   paleta y la paleta de toda la app se cambia desde un solo sitio
-   (y no escribir clases propias para cada color). */
 :root {
-  --bs-primary-rgb: 228, 87, 46; /* naranja tostado (acento) */
-  --bs-warning-rgb: 242, 177, 52; /* mostaza */
-  --bs-info-rgb: 47, 143, 131; /* turquesa */
-  --bs-dark-rgb: 43, 33, 26; /* tinta (menú y cifras) */
-  --bs-body-bg: #f3e9d6; /* crema */
-  --bs-tertiary-bg: #fffaf0; /* tarjetas y paneles */
-  --bs-body-color: #2b211a;
-  --bs-secondary-color: #6e5d4e;
-  --bs-border-color: #2b211a;
-  --bs-border-color-translucent: var(--bs-border-color);
-  --bs-border-width: 2px; /* bordes gruesos en toda la app */
-  --fondo-raya: #ecdfc6; /* rayas del papel pintado */
+  --mostaza: #f2b134;
+  --rojizo: #e4572e;
+  --turquesa: #2f8f83;
+  --marron: #2b211a;
+  --beige: #f3e9d6;
+  --marron-claro: #f2b03457;
 
-  --bs-body-font-family: "DM Sans", system-ui, sans-serif;
-  --fuente-titulos: "Righteous", system-ui, sans-serif;
-  --fuente-pantalla: "VT323", monospace;
+  /* Para tema */
+  --fondo: var(--beige);
+  --texto: var(--marron);
+  --fondo-tarjeta: white;
+  --borde: var(--marron);
+
 }
 
-/* Modo oscuro: solo se cambian las variables */
+
+/* Modo oscuro: el JS cambia data-bs-theme del html y aquí se invierten fondo y texto */
 [data-bs-theme="dark"] {
-  --bs-primary-rgb: 255, 122, 69;
-  --bs-info-rgb: 89, 209, 191;
-  --bs-body-bg: #17110d;
-  --bs-tertiary-bg: #241b15;
-  --bs-body-color: #f3e9d6;
-  --bs-secondary-color: #b6a58c;
-  --bs-border-color: #c9b48f;
-  --fondo-raya: #1c150f;
+  --fondo: var(--marron);
+  --texto: var(--beige);
+  --fondo-tarjeta: #3a2b1e;
+  --borde: var(--mostaza);
 }
 
 /* ---------- BASE ---------- */
 body {
-  background: repeating-linear-gradient(
-    90deg,
-    var(--bs-body-bg) 0 28px,
-    var(--fondo-raya) 28px 56px
-  );
+  background-color: var(--fondo);
+  color: var(--texto);
 }
-h1,
-h2,
-h3,
-.font-titulos {
-  font-family: var(--fuente-titulos);
-  font-weight: 400;
-}
-.font-pantalla {
-  font-family: var(--fuente-pantalla);
+.titulo {
+  font-family: "Righteous", sans-serif;
 }
 
-/* Sombra sólida retro (Bootstrap solo tiene sombras difuminadas) */
-.retro {
-  box-shadow: 4px 4px 0 var(--bs-border-color);
+/* ---------- COLORES ---------- */
+.texto-rojizo {
+  color: var(--rojizo);
+}
+.texto-turquesa {
+  color: var(--turquesa);
+}
+.fondo-mostaza {
+  background-color: var(--mostaza);
+  color: var(--marron);
+}
+.fondo-rojizo {
+  background-color: var(--rojizo);
+  color: white;
 }
 
-/* Título con sombra mostaza */
-.resaltado {
-  text-shadow: 3px 3px 0 rgb(var(--bs-warning-rgb));
+.fondo-marron-claro {
+  background-color: var(--marron-claro);
 }
 
-/* Franjas setenteras bajo el menú */
-.franjas {
-  height: 15px;
-  background: linear-gradient(
-    rgb(var(--bs-warning-rgb)) 0 33%,
-    rgb(var(--bs-primary-rgb)) 33% 66%,
-    rgb(var(--bs-info-rgb)) 66%
-  );
+/* ---------- MENÚ ---------- */
+.barra {
+  background-color: var(--marron);
+  border-bottom: 5px solid var(--mostaza);
 }
 
 /* Menú móvil: lo abre el JS con classList.toggle("abierto") */
@@ -83,36 +64,40 @@ h3,
   display: block;
 }
 
-/* ---------- BOTÓN PRINCIPAL ---------- */
-/* .btn-primary de Bootstrap trae el azul escrito dentro: le paso mi naranja */
-.btn-primary {
-  --bs-btn-bg: rgb(var(--bs-primary-rgb));
-  --bs-btn-hover-bg: rgb(var(--bs-primary-rgb));
-  --bs-btn-active-bg: rgb(var(--bs-primary-rgb));
-  --bs-btn-border-color: var(--bs-border-color);
-  --bs-btn-hover-border-color: var(--bs-border-color);
-  --bs-btn-active-border-color: var(--bs-border-color);
+/* ---------- BOTONES Y FORMULARIO ---------- */
+.boton {
+  background-color: var(--rojizo);
+  color: white;
+  border: none;
 }
-.btn-primary:hover {
-  filter: brightness(0.9);
+.boton:hover {
+  background-color: var(--turquesa);
+  color: white;
 }
 
-/* Foco de los campos con el acento (Bootstrap lo trae en azul) */
+/* Al escribir en un campo, borde turquesa en vez del azul de Bootstrap */
 .form-control:focus,
 .form-select:focus {
-  border-color: rgb(var(--bs-primary-rgb));
-  box-shadow: 3px 3px 0 rgb(var(--bs-primary-rgb));
+  border-color: var(--turquesa);
+  box-shadow: none;
 }
 
 /* ---------- TARJETAS ---------- */
+/* Todas las imágenes con la misma forma de póster, recortadas sin deformarse */
 .poster {
   aspect-ratio: 2 / 3;
   object-fit: cover;
 }
+
 .tarjeta-serie {
+  background-color: var(--fondo-tarjeta);
+  color: var(--texto);
+  border: 2px solid var(--borde);
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: border-color 0.2s;
 }
 .tarjeta-serie:hover {
-  transform: translate(-3px, -3px);
+  outline: 2px solid var(--rojizo);
+  border: 2px solid var(--rojizo);
+
 }
