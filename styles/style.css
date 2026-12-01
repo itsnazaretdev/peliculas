@@ -1,312 +1,118 @@
 /* =====================================================
-   MARATÓN · Estilos (retro años 70-80)
+   MARATÓN · Estilos propios (retro años 70-80)
+   Todo lo demás se hace con clases de Bootstrap 5.
    ===================================================== */
 
-/* ---------- 1. PALETA Y TIPOGRAFÍA ---------- */
-/* Decisión: variables CSS en :root, porque así la paleta de toda la app
-   se cambia desde un solo sitio (y no buscando colores por todo el archivo). */
+/* ---------- PALETA ---------- */
+/* Decisión: redefinir las variables de Bootstrap en :root, porque así sus
+   clases (text-primary, bg-body-tertiary, badge, card, alert...) usan mi
+   paleta y la paleta de toda la app se cambia desde un solo sitio
+   (y no escribir clases propias para cada color). */
 :root {
-  --color-acento: #e4572e;        /* naranja tostado */
-  --color-acento-hover: #c8431d;
-  --color-mostaza: #f2b134;
-  --color-turquesa: #2f8f83;
-  --color-fondo: #f3e9d6;         /* crema */
-  --color-fondo-raya: #ecdfc6;
-  --color-superficie: #fffaf0;
-  --color-borde: #2b211a;
-  --color-texto: #2b211a;
-  --color-texto-suave: #6e5d4e;
-  --color-nav: #2b211a;
-  --color-nav-texto: #f8f0df;
+  --bs-primary-rgb: 228, 87, 46; /* naranja tostado (acento) */
+  --bs-warning-rgb: 242, 177, 52; /* mostaza */
+  --bs-info-rgb: 47, 143, 131; /* turquesa */
+  --bs-dark-rgb: 43, 33, 26; /* tinta (menú y cifras) */
+  --bs-body-bg: #f3e9d6; /* crema */
+  --bs-tertiary-bg: #fffaf0; /* tarjetas y paneles */
+  --bs-body-color: #2b211a;
+  --bs-secondary-color: #6e5d4e;
+  --bs-border-color: #2b211a;
+  --bs-border-color-translucent: var(--bs-border-color);
+  --bs-border-width: 2px; /* bordes gruesos en toda la app */
+  --fondo-raya: #ecdfc6; /* rayas del papel pintado */
 
-  /* Colores fijos: iguales en modo claro y oscuro */
-  --color-tinta: #2b211a;            /* texto oscuro sobre mostaza, fondo de las cifras */
-  --color-sobre-acento: #fff;        /* texto sobre el naranja */
-  --color-nav-texto-suave: rgba(248, 240, 223, .7);
-  --color-nav-linea: rgba(248, 240, 223, .35);
-  --color-papel: #fffaf0;            /* fondo del botón ♥ */
-  --color-fav-inactivo: #b3a594;     /* corazón sin marcar */
-  --color-display-texto: #d9c8a6;    /* etiquetas de las cifras */
-
+  --bs-body-font-family: "DM Sans", system-ui, sans-serif;
   --fuente-titulos: "Righteous", system-ui, sans-serif;
-  --fuente-pantalla: "VT323", ui-monospace, monospace;
-  --fuente-texto: "DM Sans", system-ui, sans-serif;
-
-  --radio: 10px;
-  --sombra: 4px 4px 0 var(--color-borde);
-
-  /* Bootstrap usa nuestra paleta */
-  --bs-body-bg: var(--color-fondo);
-  --bs-body-color: var(--color-texto);
-  --bs-body-font-family: var(--fuente-texto);
-  --bs-border-color: var(--color-borde);
+  --fuente-pantalla: "VT323", monospace;
 }
 
-/* Modo oscuro: solo se redefinen las variables */
+/* Modo oscuro: solo se cambian las variables */
 [data-bs-theme="dark"] {
-  --color-acento: #db6334;
-  --color-acento-hover: #ff9466;
-  --color-turquesa: #59d1bf;
-  --color-fondo: #52433a;
-  --color-fondo-raya: #473729;
-  --color-superficie: #241b15;
-  --color-borde: #c9b48f;
-  --color-texto: #f3e9d6;
-  --color-texto-suave: #b6a58c;
-  --color-nav: #0b0908;
-
-  --bs-body-bg: var(--color-fondo);
-  --bs-body-color: var(--color-texto);
-  --bs-border-color: var(--color-borde);
+  --bs-primary-rgb: 255, 122, 69;
+  --bs-info-rgb: 89, 209, 191;
+  --bs-body-bg: #17110d;
+  --bs-tertiary-bg: #241b15;
+  --bs-body-color: #f3e9d6;
+  --bs-secondary-color: #b6a58c;
+  --bs-border-color: #c9b48f;
+  --fondo-raya: #1c150f;
 }
 
-/* ---------- 2. BASE ---------- */
+/* ---------- BASE ---------- */
 body {
-  background: repeating-linear-gradient(90deg, var(--color-fondo) 0 28px, var(--color-fondo-raya) 28px 56px);
-  color: var(--color-texto);
-  font-family: var(--fuente-texto);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bs-body-bg) 0 28px,
+    var(--fondo-raya) 28px 56px
+  );
 }
-main { flex: 1; }
-
-h1, h2, h3, .marca, .estado-vacio__titulo {
+h1,
+h2,
+h3,
+.font-titulos {
   font-family: var(--fuente-titulos);
   font-weight: 400;
 }
-
-.texto-suave { color: var(--color-texto-suave); }
-
-/* Caja retro común: borde grueso + sombra sólida */
-.panel, .tarjeta-serie, .fila-fav, .stat, .modal-serie {
-  background: var(--color-superficie);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-}
-.panel { padding: 1rem; }
-
-/* ---------- 3. BOTONES ---------- */
-.btn-marca, .btn-marca-secundario {
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  padding: .5rem 1.2rem;
-}
-.btn-marca {
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-  font-family: var(--fuente-titulos);
-  box-shadow: 3px 3px 0 var(--color-borde);
-}
-.btn-marca:hover { background: var(--color-acento-hover); color: var(--color-sobre-acento); border-color: var(--color-borde); }
-.btn-marca.es-favorita { background: var(--color-mostaza); color: var(--color-tinta); }   /* modal, con classList */
-
-.btn-marca-secundario { background: transparent; color: var(--color-texto); }
-.btn-marca-secundario:hover { background: var(--color-fondo-raya); color: var(--color-texto); }
-
-/* ---------- 4. NAVEGACIÓN ---------- */
-.barra-nav { background: var(--color-nav); }
-
-.marca {
-  color: var(--color-nav-texto) !important;
-  font-size: 1.6rem;
-}
-
-.barra-nav .nav-link {
-  color: var(--color-nav-texto-suave);
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-}
-.barra-nav .nav-link:hover,
-.barra-nav .nav-link.active { color: var(--color-nav-texto); }
-
-.nav-canal {
-  font-family: var(--fuente-pantalla);
-  font-size: 1.1rem;
-  line-height: 1;
-  padding: .1rem .35rem;
-  border: 1px solid var(--color-nav-linea);
-  border-radius: 4px;
-}
-.nav-link.active .nav-canal { background: var(--color-mostaza); color: var(--color-tinta); }
-
-.contador-nav { background: var(--color-acento); font-size: .7rem; }
-
-.navbar-toggler { border-color: var(--color-nav-linea); }
-.navbar-toggler-icon { filter: invert(1); }
-.menu.abierto { display: block; }   /* menú móvil, con classList.toggle("abierto") */
-
-.btn-icono {
-  background: transparent;
-  border: 1px solid var(--color-nav-linea);
-  border-radius: 50%;
-  width: 2.4rem;
-  height: 2.4rem;
-}
-
-/* Franjas de colores bajo la barra */
-.franjas span { display: block; height: 5px; }
-.franjas span:nth-child(1) { background: var(--color-mostaza); }
-.franjas span:nth-child(2) { background: var(--color-acento); }
-.franjas span:nth-child(3) { background: var(--color-turquesa); }
-
-/* ---------- 5. CABECERA Y RÓTULOS ---------- */
-.osd, .osd-texto, .etiqueta, .nav-canal, .badge-nota, .stat__valor,
-.modal-datos dt, .sintonizando__texto, .pie {
+.font-pantalla {
   font-family: var(--fuente-pantalla);
 }
-.osd { font-size: 1.4rem; color: var(--color-turquesa); }
-.osd-texto { font-size: 1.2rem; color: var(--color-texto-suave); }
 
-.hero__titulo { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; }
-.resaltado { color: var(--color-acento); text-shadow: 3px 3px 0 var(--color-mostaza); }
-
-/* ---------- 6. BUSCADOR ---------- */
-.etiqueta { font-size: 1.15rem; color: var(--color-texto-suave); margin-bottom: .15rem; }
-
-.buscador .form-control,
-.buscador .form-select {
-  background-color: var(--color-fondo);
-  border: 2px solid var(--color-borde);
-  color: var(--color-texto);
+/* Sombra sólida retro (Bootstrap solo tiene sombras difuminadas) */
+.retro {
+  box-shadow: 4px 4px 0 var(--bs-border-color);
 }
-.buscador .form-control:focus,
-.buscador .form-select:focus {
-  border-color: var(--color-acento);
-  box-shadow: 3px 3px 0 var(--color-acento);
-}
-.buscador .form-select.filtro-activo { background-color: var(--color-mostaza); color: var(--color-tinta); }   /* con classList */
 
-/* ---------- 7. TARJETAS ---------- */
+/* Título con sombra mostaza */
+.resaltado {
+  text-shadow: 3px 3px 0 rgb(var(--bs-warning-rgb));
+}
+
+/* Franjas setenteras bajo el menú */
+.franjas {
+  height: 15px;
+  background: linear-gradient(
+    rgb(var(--bs-warning-rgb)) 0 33%,
+    rgb(var(--bs-primary-rgb)) 33% 66%,
+    rgb(var(--bs-info-rgb)) 66%
+  );
+}
+
+/* Menú móvil: lo abre el JS con classList.toggle("abierto") */
+.menu.abierto {
+  display: block;
+}
+
+/* ---------- BOTÓN PRINCIPAL ---------- */
+/* .btn-primary de Bootstrap trae el azul escrito dentro: le paso mi naranja */
+.btn-primary {
+  --bs-btn-bg: rgb(var(--bs-primary-rgb));
+  --bs-btn-hover-bg: rgb(var(--bs-primary-rgb));
+  --bs-btn-active-bg: rgb(var(--bs-primary-rgb));
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-active-border-color: var(--bs-border-color);
+}
+.btn-primary:hover {
+  filter: brightness(0.9);
+}
+
+/* Foco de los campos con el acento (Bootstrap lo trae en azul) */
+.form-control:focus,
+.form-select:focus {
+  border-color: rgb(var(--bs-primary-rgb));
+  box-shadow: 3px 3px 0 rgb(var(--bs-primary-rgb));
+}
+
+/* ---------- TARJETAS ---------- */
+.poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
 .tarjeta-serie {
-  height: 100%;
-  overflow: hidden;
   cursor: pointer;
+  transition: transform 0.2s;
 }
 .tarjeta-serie:hover {
-  border: 2px solid var(--color-mostaza);
-  box-shadow: 7px 7px 0 var(--color-mostaza);
-}
-
-.tarjeta-serie__poster {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  border-bottom: 2px solid var(--color-borde);
-}
-.tarjeta-serie__poster img { width: 100%; height: 100%; object-fit: cover; }
-
-.tarjeta-serie__cuerpo { padding: .65rem .8rem; }
-.tarjeta-serie__titulo { font-size: 1rem; margin: 0 0 .2rem; }
-.tarjeta-serie__generos, .fila-fav__generos { font-size: .8rem; color: var(--color-texto-suave); margin: 0; }
-
-.badge-nota {
-  position: absolute;
-  left: .5rem;
-  bottom: .5rem;
-  background: var(--color-mostaza);
-  color: var(--color-tinta);
-  border: 2px solid var(--color-tinta);
-  font-size: 1.1rem;
-  line-height: 1;
-  padding: .15rem .45rem;
-  border-radius: 6px;
-}
-.badge-nota--inline { position: static; display: inline-block; margin-top: .4rem; }
-
-/* Botones redondos: favorito de la tarjeta y quitar de favoritos */
-.btn-fav, .btn-quitar {
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 50%;
-  border: 2px solid var(--color-borde);
-}
-.btn-fav {
-  position: absolute;
-  top: .5rem;
-  right: .5rem;
-  border-color: var(--color-tinta);
-  background: var(--color-papel);
-  color: var(--color-fav-inactivo);
-}
-.btn-fav:hover { color: var(--color-acento); }
-.btn-fav.es-favorita { background: var(--color-acento); color: var(--color-sobre-acento); }   /* con classList */
-
-/* ---------- 8. MODAL ---------- */
-.modal-serie { color: var(--color-texto); box-shadow: 8px 8px 0 var(--color-acento); }
-.modal-poster { border: 2px solid var(--color-borde); border-radius: var(--radio); }
-.modal-datos dt { font-size: 1.15rem; font-weight: 400; color: var(--color-texto-suave); }
-.modal-nota { color: var(--color-acento); font-weight: 700; }
-
-/* ---------- 9. FAVORITOS ---------- */
-.stat { background: var(--color-tinta); padding: .9rem 1.1rem; height: 100%; }
-.stat__valor { font-size: clamp(2.2rem, 5vw, 3rem); line-height: 1; margin: 0; color: var(--color-mostaza); }
-.stat__etiqueta { margin: .35rem 0 0; color: var(--color-display-texto); font-size: .85rem; }
-
-.fila-fav { display: flex; align-items: center; gap: 1rem; padding: .7rem; height: 100%; }
-.fila-fav__poster { width: 70px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 6px; }
-.fila-fav__info { flex: 1; min-width: 0; }
-.fila-fav__titulo { font-size: 1.05rem; margin: 0 0 .2rem; }
-
-.btn-quitar { background: transparent; color: var(--color-texto); }
-.btn-quitar:hover { background: var(--color-acento); color: var(--color-sobre-acento); }
-
-/* Reto: barras de estadísticas por género */
-.barra-genero {
-  display: grid;
-  grid-template-columns: 7rem 1fr 2rem;
-  align-items: center;
-  gap: .75rem;
-  margin-bottom: .6rem;
-}
-.barra-genero__pista { height: .9rem; border: 2px solid var(--color-borde); border-radius: 4px; overflow: hidden; }
-.barra-genero__relleno { display: block; height: 100%; background: var(--color-acento); }
-.barra-genero__num { text-align: right; }
-
-/* ---------- 10. ESTADOS ---------- */
-.sintonizando { text-align: center; padding: 2rem 0; }
-.sintonizando__texto { font-size: 1.8rem; animation: latido 1s infinite; }
-@keyframes latido { 50% { opacity: .25; } }
-
-/* Ruido de tele (favoritos vacío) */
-.ruido {
-  height: 110px;
-  max-width: 260px;
-  margin-inline: auto;
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  background: repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, #222 1px 2px, #888 2px 3px) 0 0 / 7px 7px;
-  animation: nieve .2s infinite steps(4);
-}
-@keyframes nieve { 50% { background-position: 3px -3px; } }
-
-/* Mensaje de error de la carga (el JS escribe el texto con textContent) */
-.mensaje-error {
-  padding: 1rem 1.25rem;
-  background: var(--color-acento);
-  color: var(--color-sobre-acento);
-  border: 2px solid var(--color-borde);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  font-weight: 700;
-}
-
-.estado-vacio {
-  text-align: center;
-  padding: 2.5rem 1rem;
-  border: 2px dashed var(--color-borde);
-  border-radius: var(--radio);
-}
-.estado-vacio__icono { font-size: 2.5rem; }
-.estado-vacio__titulo { font-size: 1.4rem; }
-
-/* ---------- 11. PIE ---------- */
-.pie {
-  margin-top: 2rem;
-  padding: 1.25rem 0;
-  border-top: 2px solid var(--color-borde);
-  color: var(--color-texto-suave);
-  font-size: 1.15rem;
-  text-align: center;
+  transform: translate(-3px, -3px);
 }

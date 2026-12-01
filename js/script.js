@@ -3,7 +3,8 @@ let series = []
 let generoActivo = "Todos"
 let textoInput = ""
 let ordenActivo = "sin ordenar"
-let favoritos = []
+//Este parse lo que hace es convertir en JSON lo que haya en localStorage con un getItem que se llama literlamente favoritos
+let favoritos = JSON.parse(localStorage.getItem("favoritos")) ?? []
 
 //-----------------ELEMENTOS DEL DOM-------------------
 const cargando = document.querySelector(".cargando")
@@ -31,11 +32,15 @@ async function cargarSeries() {
 
     //Guardar en el array la respuesta ya convertida en json para poder manejarla como necesitemos
     series = await response.json();
+    const serie = series[4]
+    console.log(serie);
     
     renderizarPelis();
+
   } catch (error) {
     mensajeError.textContent = "No se han podido cargar las series. Inténtalo de nuevo más tarde.";
     mensajeError.classList.remove("d-none");
+
   } finally {
     cargando.classList.add("d-none");
   }
@@ -65,8 +70,13 @@ function seriesFiltradas() {
     case "nota-desc": 
         respuestaApiCopia.sort((a, b) => (b.rating.average ?? 0) - (a.rating.average ?? 0))
       break
+
     case "estreno-desc": 
+            respuestaApiCopia.sort((a, b) => (b.premiered ?? "").localeCompare(a.premiered ?? ""))
+        break
+  
     case "estreno-asc": 
+    respuestaApiCopia.sort((a, b) => (a.premiered ?? "").localeCompare(b.premiered ?? ""))
 
     default:
       break;
@@ -90,15 +100,16 @@ function renderizarPelis() {
     const li = document.createElement("li");
     li.classList.add("col");
     li.innerHTML = `
-      <article class="tarjeta-serie" data-id="${serie.id}" tabindex="0">
-        <div class="tarjeta-serie__poster">
-          <img src="${poster}" alt="Póster de ${serie.name}" loading="lazy">
-          <span class="badge-nota">★ ${nota}</span>
-          <button class="btn-fav" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
+      <article class="tarjeta-serie card h-100 bg-body-tertiary retro" data-id="${serie.id}" tabindex="0">
+        <div class="position-relative">
+          <img class="poster card-img-top" src="${poster}" alt="Póster de ${serie.name}" loading="lazy">
+          <span class="badge text-bg-warning border border-dark position-absolute bottom-0 start-0 m-2 font-pantalla fs-6">★ ${nota}</span>
+          <button class="btn-fav btn btn-light border-dark rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
         </div>
-        <div class="tarjeta-serie__cuerpo">
-          <h3 class="tarjeta-serie__titulo">${serie.name}</h3>
-          <p class="tarjeta-serie__generos">${generosTexto}</p>
+        <div class="card-body p-2">
+          <h3 class="card-title fs-6 mb-1">${serie.name}</h3>
+          <p class="card-text small text-body-secondary mb-0">${generosTexto}</p>
+          <p class="card-text small text-body-secondary mb-0">${serie.premiered.slice(0, 4) ?? "-"}</p>
         </div>
       </article>
     `;
@@ -126,6 +137,26 @@ orden.addEventListener("change", () => {
 btnMenu.addEventListener("click", () => {
   menu.classList.toggle("abierto");
 });
+
+//EVENTO PARA CORAZÓN---------------------------------
+listaPelisUl.addEventListener("click", (e) => {
+  //Sacamos los botones con closest, todos los que tengan la clase btn-fav
+  const btnFav = e.target.closest(".btn-fav")
+
+  //Si no hay botón para ahí
+  if(!btnFav) return
+
+  //Esta variable contendrá el id del dataset del botón, a su vez lo convertimos en número
+  const id = Number(btnFav.dataset.id) 
+  
+  favoritos = [...favoritos, id]
+  localStorage.setItem("favoritos", JSON.stringify(favoritos))
+  
+  console.log(favoritos);
+   
+})
+
+
 
 //Click en el botón y dataset para cambiar data-bs-theme del html, porque Bootstrap cambia todos los colores según ese atributo
 btnTema.addEventListener("click", () => {
