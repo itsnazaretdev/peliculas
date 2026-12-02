@@ -15,25 +15,19 @@ const generos = document.querySelector(".select-genero")
 const btnMenu = document.querySelector(".btn-menu");
 const menu = document.querySelector(".menu");
 const orden = document.querySelector(".select-orden")
+let seriesEcontradas = document.querySelector(".series-encontradas")
 
 //-----------------CARGA DE DATOS Y MANEJO DE ERRORES-------------------
 async function cargarSeries() {
   cargando.classList.remove("d-none");
 
   try {
-    //response será la respuesta de la api usando fetch
-    const response = await fetch("https://api.tvmaze.com/shows?page=0");
-
-    if (!response.ok) {
-      throw new Error(`Error ${response.status}`);
-    }
-
-    //Guardar en el array la respuesta ya convertida en json para poder manejarla como necesitemos
-    series = await response.json();
+    //Guardar en el array la respuesta ya convertida en json
+    series = await traerSeries();
     const serie = series[4]
     console.log(serie);
     
-    renderizarPelis();
+  renderizarSeries()
 
   } catch (error) {
     mensajeError.textContent = "No se han podido cargar las series. Inténtalo de nuevo más tarde.";
@@ -45,6 +39,7 @@ async function cargarSeries() {
 }
 
 //-----------------RENDER-------------------
+//FILTRAR SERIES---------
 function seriesFiltradas() {
   let respuestaApiCopia = [...series]
 
@@ -56,7 +51,9 @@ function seriesFiltradas() {
     respuestaApiCopia = respuestaApiCopia.filter((serie) => serie.name.toLowerCase().includes(textoInput));
   }
 
+  //En lugar de hacer if switch hace diferentes casos según el valor que nos venga de los option cuando se hace click
   switch (ordenActivo) {
+    //La forma de ordenar alfabéticamente es con localeCompare, ya que a - b se aplica solo a números
     case "nombre-asc":
         respuestaApiCopia.sort((a, b) => a.name.localeCompare(b.name))
       break
@@ -70,6 +67,7 @@ function seriesFiltradas() {
       break
 
     case "estreno-desc": 
+        //Se usa ?? por si lo que llega es null, para que no dé error
         respuestaApiCopia.sort((a, b) => (b.premiered ?? "").localeCompare(a.premiered ?? ""))
       break
   
@@ -83,20 +81,25 @@ function seriesFiltradas() {
   return respuestaApiCopia
 }
 
-function renderizarPelis() {
+//RENDERIZAR SERIES--------
+function renderizarSeries() {
   const filtradas = seriesFiltradas();
 
   listaPelisUl.innerHTML = "";
 
   filtradas.forEach((serie) => {
+    //Si la serie no trae poster lo que hará será colocar una por defecto que hay en la carpeta img
     const poster = serie.image ? serie.image.medium : "img/no-poster.webp";
-    // Si la serie no tiene nota (null), se muestra un guion en vez de "null"
+
+    // Si la serie no tiene nota media, se muestra un guión en vez de "null"
     const nota = serie.rating.average ?? "–";
-    // join convierte el array de géneros en un texto: ["Drama", "Thriller"] → "Drama · Thriller"
+
+    // join convierte el array de géneros en un texto → "Drama · Thriller"
     const generosTexto = serie.genres.join(" · ");
 
     const li = document.createElement("li");
     li.classList.add("col");
+    
     li.innerHTML = `
       <article class="tarjeta-serie card h-100" data-id="${serie.id}" tabindex="0">
         <div class="position-relative">
@@ -113,25 +116,35 @@ function renderizarPelis() {
     `;
     listaPelisUl.appendChild(li);
   });
+
+  if (filtradas.length > 1) {
+    seriesEcontradas.textContent = `${filtradas.length} películas encontradas`
+  } else {
+    seriesEcontradas.textContent = `${filtradas.length} película encontrada`
+
+  }
 }
 
 //-----------------EVENTOS-------------------
+//Evento en el input para escribir por nombre y escuchar las letras escritas, guardándolas en textoInput
 input.addEventListener("input", () => {
   textoInput = input.value.trim().toLowerCase()
-
-  renderizarPelis()
+  renderizarSeries()
 })
 
+//Evento que escucha lo que se ha seleccionado en el desplegable de género, según el valor del option escogido, se guardará en generoActivo
 generos.addEventListener("change", () => {
   generoActivo = generos.value
-  renderizarPelis()
+    renderizarSeries()
 })
 
+//Evento que escucha el seleccionado en el desplegable de ordenar por, con el valor del option y se guarda en ordenActivo
 orden.addEventListener("change", () => {
   ordenActivo = orden.value
-  renderizarPelis()
+  renderizarSeries()
 })
 
+//Abrir el menú en versión móvil con click
 btnMenu.addEventListener("click", () => {
   menu.classList.toggle("abierto");
 });

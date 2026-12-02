@@ -56,10 +56,10 @@ body {
 /* ---------- MENÚ ---------- */
 .barra {
   background-color: var(--marron);
-  border-bottom: 5px solid var(--mostaza);
+  border-bottom: 5px solid var(--turquesa);
 }
 
-/* Menú móvil: lo abre el JS con classList.toggle("abierto") */
+/* Para abrir con JS con toggle */
 .menu.abierto {
   display: block;
 }

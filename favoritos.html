@@ -23,7 +23,7 @@
         </button>
 
         <div class="menu collapse navbar-collapse">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav ms-auto d-flex justify-content-center align-items-center gap-3">
             <li class="nav-item">
               <a class="nav-link" href="index.html">Catálogo</a>
             </li>
@@ -90,24 +90,22 @@
       <a href="index.html" class="btn boton">Ir al catálogo</a>
     </div>
 
+    <!-- ==================== ESTADOS: CARGA, ERROR, SIN RESULTADOS ==================== -->
+    <div class="cargando text-center py-5 d-none">
+      <div class="spinner-border texto-rojizo"></div>
+      <p class="mt-2">Cargando series…</p>
+    </div>
+
+    <!-- El JS escribe el mensaje de error con textContent -->
+    <div class="mensaje-error alert alert-danger d-none"></div>
+
+    <div class="sin-resultados text-center py-5 d-none">
+      <p class="h4">No hay series que coincidan</p>
+      <p>Prueba con otro nombre u otro género.</p>
+    </div>
+
     <!-- ==================== LISTA DE FAVORITAS (se genera desde JS) ==================== -->
     <ul class="lista-favoritos row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 list-unstyled"></ul>
-
-    <!--
-      MODELO DE FAVORITA para generar desde JS:
-
-      <li class="col">
-        <article class="card h-100 flex-row align-items-center gap-3 p-2" data-id="1">
-          <img class="poster rounded" src="IMAGEN" width="70" alt="Póster de NOMBRE">
-          <div class="flex-grow-1">
-            <h3 class="fs-5 mb-1">NOMBRE</h3>
-            <p class="small mb-1">Drama · Thriller</p>
-            <span class="badge fondo-mostaza">★ 6.5</span>
-          </div>
-          <button class="btn-quitar btn-close" type="button" data-id="1" aria-label="Quitar de favoritos"></button>
-        </article>
-      </li>
-    -->
   </main>
 
   <footer class="text-center py-3 border-top">
@@ -117,6 +115,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <script src="./js/tema.js"></script>
+  <script src="./js/api.js"></script>
   <script src="./js/favoritos.js"></script>
 </body>
 </html>
