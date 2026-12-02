@@ -14,8 +14,6 @@ const input = document.querySelector(".input")
 const generos = document.querySelector(".select-genero")
 const btnMenu = document.querySelector(".btn-menu");
 const menu = document.querySelector(".menu");
-const btnTema = document.querySelector(".btn-tema");
-const html = document.querySelector("html");
 const orden = document.querySelector(".select-orden")
 
 //-----------------CARGA DE DATOS Y MANEJO DE ERRORES-------------------
@@ -138,7 +136,7 @@ btnMenu.addEventListener("click", () => {
   menu.classList.toggle("abierto");
 });
 
-//EVENTO PARA CORAZÓN---------------------------------
+//EVENTO PARA CORAZÓN Y FAVORITOS----------------------------
 listaPelisUl.addEventListener("click", (e) => {
   //Sacamos los botones con closest, todos los que tengan la clase btn-fav
   const btnFav = e.target.closest(".btn-fav")
@@ -146,29 +144,18 @@ listaPelisUl.addEventListener("click", (e) => {
   //Si no hay botón para ahí
   if(!btnFav) return
 
-  //Esta variable contendrá el id del dataset del botón, a su vez lo convertimos en número
+  //Esta variable tendrá el id del data del botón, a su vez lo convertimos en número
   const id = Number(btnFav.dataset.id) 
   
+  //A continuación en el array de favoritos vamos a guardar una copia para no modificar el original y además vamos a añadir el id obetenido del data
   favoritos = [...favoritos, id]
+
+  //Y los favoritos guardados en la anterior variable los "meteremos" en localStorage, guardándolos en string por eso usamos stringify
   localStorage.setItem("favoritos", JSON.stringify(favoritos))
   
   console.log(favoritos);
    
 })
-
-
-
-//Click en el botón y dataset para cambiar data-bs-theme del html, porque Bootstrap cambia todos los colores según ese atributo
-btnTema.addEventListener("click", () => {
-  if (html.dataset.bsTheme === "dark") {
-    html.dataset.bsTheme = "light";
-    btnTema.textContent = "🌙";
-  } else {
-    html.dataset.bsTheme = "dark";
-    btnTema.textContent = "☀️";
-  }
-});
-
 
 cargarSeries();
 
