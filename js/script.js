@@ -18,6 +18,7 @@ const modal = document.querySelector(".modal")
 const contenidoModal = document.querySelector(".modal-content")
 //new convierte el div en un modal de bootstrap
 const modalBootstrap = new bootstrap.Modal(modal)
+const btnQueVer = document.querySelector(".btn-hora")
 
 //-----------------CARGA DE DATOS Y MANEJO DE ERRORES-------------------
 async function cargarSeries() {
@@ -149,6 +150,33 @@ generos.addEventListener("change", () => {
 orden.addEventListener("change", () => {
   ordenActivo = orden.value
   renderizarSeries()
+})
+
+//============== EXTRA ================ 
+btnQueVer.addEventListener("click", () => {
+  const hora = new Date().getHours()
+  
+  let genero 
+
+  //Calcular según la hora que sea guardar en la variable el genero que toca
+  if (hora >= 6 && hora <= 13) {
+    genero = "Comedy"
+  } else if (hora >= 14 && hora <= 20) {
+    genero = "Action"
+  } else {
+    genero = "Horror"
+  }
+ 
+  //filter para que en el array de series, nos diga si la serie incluye el género de la variable anterior
+  const opciones = series.filter((serie) => serie.genres.includes(genero))
+  if (opciones.length === 0) return
+
+  //Cálculo de forma random entre todas las que coincidieron con el genero
+  const posicion = Math.floor(Math.random() * opciones.length)
+  
+  //Y con ese número random sacamos la serie que está en esa posición y es la que se envía al modal
+  crearModal(opciones[posicion])
+
 })
 
 
