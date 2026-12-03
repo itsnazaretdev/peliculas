@@ -4,13 +4,14 @@
   --rojizo: #e4572e;
   --turquesa: #2f8f83;
   --marron: #2b211a;
+  --marron-dark: #534032;
   --beige: #f3e9d6;
   --marron-claro: #f2b03457;
 
   /* Para tema */
   --fondo: var(--beige);
   --texto: var(--marron);
-  --fondo-tarjeta: white;
+  --fondo-tarjeta: rgb(255, 255, 255);
   --borde: var(--marron);
 
 }
@@ -18,9 +19,9 @@
 
 /* Modo oscuro: el JS cambia data-bs-theme del html y aquí se invierten fondo y texto */
 [data-bs-theme="dark"] {
-  --fondo: var(--marron);
+  --fondo: var(--marron-dark);
   --texto: var(--beige);
-  --fondo-tarjeta: #3a2b1e;
+  --fondo-tarjeta: #856447;
   --borde: var(--mostaza);
 }
 

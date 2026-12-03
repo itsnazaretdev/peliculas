@@ -1,5 +1,8 @@
 const btnTema = document.querySelector(".btn-tema");
 const html = document.querySelector("html");
+const btnMenu = document.querySelector(".btn-menu");
+const menu = document.querySelector(".menu");
+
 
 //Así leemos el tema que tenemos, y si no hay ningún tema todavía por defecto se pondrá el claro
 html.dataset.bsTheme = localStorage.getItem("tema") ?? "light"
@@ -23,4 +26,9 @@ btnTema.addEventListener("click", () => {
   //No se pone dentro del if para no repetir código ni liarnos, el dataset de theme ya contiene el tema guardado
   localStorage.setItem("tema", html.dataset.bsTheme)
   
+});
+
+//Abrir el menú en versión móvil con click
+btnMenu.addEventListener("click", () => {
+  menu.classList.toggle("abierto");
 });

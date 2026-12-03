@@ -12,8 +12,6 @@ const mensajeError = document.querySelector(".mensaje-error")
 const listaPelisUl = document.querySelector(".lista-pelis");
 const input = document.querySelector(".input")
 const generos = document.querySelector(".select-genero")
-const btnMenu = document.querySelector(".btn-menu");
-const menu = document.querySelector(".menu");
 const orden = document.querySelector(".select-orden")
 let seriesEcontradas = document.querySelector(".series-encontradas")
 
@@ -24,8 +22,8 @@ async function cargarSeries() {
   try {
     //Guardar en el array la respuesta ya convertida en json
     series = await traerSeries();
-    const serie = series[4]
-    console.log(serie);
+    // const serie = series[4]
+    // console.log(serie);
     
   renderizarSeries()
 
@@ -107,7 +105,7 @@ function renderizarSeries() {
           <span class="badge fondo-mostaza position-absolute bottom-0 start-0 m-2">★ ${nota}</span>
           <button class="btn-fav btn btn-light rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
         </div>
-        <div class="card-body p-2">
+        <div class="card-body p-2 ">
           <h3 class="card-title fs-6 mb-1">${serie.name}</h3>
           <p class="card-text small text-body-secondary mb-0">${generosTexto}</p>
           <p class="card-text small text-body-secondary mb-0">${serie.premiered.slice(0, 4) ?? "-"}</p>
@@ -144,10 +142,6 @@ orden.addEventListener("change", () => {
   renderizarSeries()
 })
 
-//Abrir el menú en versión móvil con click
-btnMenu.addEventListener("click", () => {
-  menu.classList.toggle("abierto");
-});
 
 //EVENTO PARA CORAZÓN Y FAVORITOS----------------------------
 listaPelisUl.addEventListener("click", (e) => {
@@ -163,7 +157,7 @@ listaPelisUl.addEventListener("click", (e) => {
   //A continuación en el array de favoritos vamos a guardar una copia para no modificar el original y además vamos a añadir el id obetenido del data
   favoritos = [...favoritos, id]
 
-  //Y los favoritos guardados en la anterior variable los "meteremos" en localStorage, guardándolos en string por eso usamos stringify
+  //Y los favoritos guardados en la anterior variable los "meteremos" en localStorage, aquí solo puede haber texto por lo que lo convertiremos el array en json usando stringify
   localStorage.setItem("favoritos", JSON.stringify(favoritos))
   
   console.log(favoritos);
