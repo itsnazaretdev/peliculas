@@ -7,7 +7,7 @@ let totalFavoritas = document.querySelector(".contador-favoritos")
 let puntuacionMedia = document.querySelector(".media-favoritos")
 let generoRepetido = document.querySelector(".genero-top")
 let series = []
-const btnQuitar = document.querySelector(".btn-quitar")
+const noFavoritos = document.querySelector(".sin-favoritos")
 
 //-----------------CARGA DE DATOS Y MANEJO DE ERRORES-------------------
 async function cargarSeries() {
@@ -31,6 +31,13 @@ async function cargarSeries() {
 
 //RENDERIZAR SERIES--------
 function renderizarFavoritas() {
+
+  //Bienvenida de favoritos
+  if (misFavoritas.length === 0) {
+    noFavoritos.classList.remove("d-none")
+  } else {
+    noFavoritos.classList.add("d-none")
+  }
 
   listaFavoritosUl.innerHTML = "";
 
@@ -61,8 +68,8 @@ function renderizarFavoritas() {
   //RATING----------------------
   totalFavoritas.textContent = misFavoritas.length
   puntuacionMedia.textContent = calcularMedia()
+  generoRepetido.textContent = calcularGeneroTop()
 
-  calcularGeneroTop()
 }
 
 cargarSeries()
@@ -91,15 +98,30 @@ function calcularMedia() {
 function calcularGeneroTop() {
   let todosGeneros = []
 
+  //Bucle para sacar los géneros de cada serie y meterlos en un array nuevo
   misFavoritas.forEach((serie) => {
+    //Hacer spread para que el array resultante sea de elementos únicos en lugar de que sea un array de arrays
     todosGeneros = [...todosGeneros, ...serie.genres]
   })
 
-  let totalGeneros = {}
-  todosGeneros.forEach(genero => console.log(genero))
-  
-  
-  
+
+  let generoTop = "—"
+  let maximo = 0
+
+  //Bucle sobre el array completo de géneros 
+  todosGeneros.forEach((genero) => {
+    //filter para contar cuántas veces aparece un género, y compara el género actual con el género del array completo. (va a comparar cada elemento del array padre todosGeneros[0] por todos los que hay en el mismo)
+    const veces = todosGeneros.filter((unGenero) => unGenero === genero).length
+
+    //Comparación para ir poniendo el que más veces se ha contado e ir alternando las variables
+    if (veces > maximo) {
+      maximo = veces
+      generoTop = genero
+    }
+  })
+
+  return generoTop
+
 }
 
 
