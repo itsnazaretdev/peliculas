@@ -3,7 +3,7 @@ let series = []
 let generoActivo = "Todos"
 let textoInput = ""
 let ordenActivo = "sin ordenar"
-//Este parse lo que hace es convertir en JSON lo que haya en localStorage con un getItem que se llama literlamente favoritos
+//Este parse lo que hace es convertir el JSON en un array de números de lo que haya en localStorage con un getItem que se llama literlamente favoritos
 let favoritos = JSON.parse(localStorage.getItem("favoritos")) ?? []
 
 //-----------------ELEMENTOS DEL DOM-------------------
@@ -14,6 +14,10 @@ const input = document.querySelector(".input")
 const generos = document.querySelector(".select-genero")
 const orden = document.querySelector(".select-orden")
 let seriesEcontradas = document.querySelector(".series-encontradas")
+const modal = document.querySelector(".modal")
+const contenidoModal = document.querySelector(".modal-content")
+//new convierte el div en un modal de bootstrap
+const modalBootstrap = new bootstrap.Modal(modal)
 
 //-----------------CARGA DE DATOS Y MANEJO DE ERRORES-------------------
 async function cargarSeries() {
@@ -97,13 +101,18 @@ function renderizarSeries() {
 
     const li = document.createElement("li");
     li.classList.add("col");
+
+    let claseFav = ""
+    if (favoritos.includes(serie.id)) {
+      claseFav = "es-favorito"
+    }
     
     li.innerHTML = `
       <article class="tarjeta-serie card h-100" data-id="${serie.id}" tabindex="0">
         <div class="position-relative">
           <img class="poster card-img-top" src="${poster}" alt="Póster de ${serie.name}" loading="lazy">
           <span class="badge fondo-mostaza position-absolute bottom-0 start-0 m-2">★ ${nota}</span>
-          <button class="btn-fav btn btn-light rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
+          <button class="btn-fav btn ${claseFav} btn-light rounded-circle position-absolute top-0 end-0 m-2" type="button" data-id="${serie.id}" aria-label="Añadir a favoritos">♥</button>
         </div>
         <div class="card-body p-2 ">
           <h3 class="card-title fs-6 mb-1">${serie.name}</h3>
@@ -111,15 +120,15 @@ function renderizarSeries() {
           <p class="card-text small text-body-secondary mb-0">${serie.premiered.slice(0, 4) ?? "-"}</p>
         </div>
       </article>
-    `;
-    listaPelisUl.appendChild(li);
-  });
+      `;
+      listaPelisUl.appendChild(li);
+    });
+
 
   if (filtradas.length > 1) {
     seriesEcontradas.textContent = `${filtradas.length} películas encontradas`
   } else {
     seriesEcontradas.textContent = `${filtradas.length} película encontrada`
-
   }
 }
 
@@ -148,26 +157,76 @@ listaPelisUl.addEventListener("click", (e) => {
   //Sacamos los botones con closest, todos los que tengan la clase btn-fav
   const btnFav = e.target.closest(".btn-fav")
 
-  //Si no hay botón para ahí
-  if(!btnFav) return
+  //if para comprobar cuando no se pulsa el botón de favoritos para que no haya conflictos, porque si se mira solo la tarjeta, cuando se pulsa el favorito también abriría el modal
+  if (!btnFav) {
+    //Sacamos el elemento exacto que se ha clicado
+    const tarjeta = e.target.closest(".tarjeta-serie")
+    //Si se ha pulsado un hueco por ejemplo que es null, sale
+    if (!tarjeta) return
+
+    //Con esto encontraremos la serie de la que se hizo clic, tenemos el data id de la tarjeta, Number que conviernte el texto de data, y la condición, que compara el id de la serie con el de la tarjeta, y si coincide llama a la función que crea el modal
+    const serie = series.find((serieUnica) => serieUnica.id === Number(tarjeta.dataset.id))
+    crearModal(serie)
+    return
+  } 
 
   //Esta variable tendrá el id del data del botón, a su vez lo convertimos en número
   const id = Number(btnFav.dataset.id) 
-  
-  //A continuación en el array de favoritos vamos a guardar una copia para no modificar el original y además vamos a añadir el id obetenido del data
-  favoritos = [...favoritos, id]
+
+  if (favoritos.includes(id)) {
+    //Si favoritos tiene el id que se clica entonces filter hará un array nuevo donde están todos los que no tienen ese id, y al botón se le quita el color rojo
+    favoritos = favoritos.filter((favorita) => favorita !== id)
+    btnFav.classList.remove("es-favorito")
+  } else {
+    //Si no estaba, entonces se añade al array favoritos junto con el id, y se le añade la clase para pintarlo
+    favoritos = [...favoritos, id]
+    btnFav.classList.add("es-favorito")
+  }
 
   //Y los favoritos guardados en la anterior variable los "meteremos" en localStorage, aquí solo puede haber texto por lo que lo convertiremos el array en json usando stringify
   localStorage.setItem("favoritos", JSON.stringify(favoritos))
   
-  console.log(favoritos);
+  
    
 })
 
 cargarSeries();
 
 //-----------------FUNCION MODAL-------------------
-function crearModal() {
+function crearModal(serie) {
+  //Si la serie no trae poster lo que hará será colocar una por defecto que hay en la carpeta img
+  const poster = serie.image ? serie.image.medium : "img/no-poster.webp";
 
-  
+  // Si la serie no tiene nota media, se muestra un guión en vez de "null"
+  const nota = serie.rating.average ?? "–";
+ 
+  contenidoModal.innerHTML = `
+    <div class="modal-header">
+      <h2 class="modal-title titulo texto-rojizo">${serie.name}</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </div>
+
+    <div class="modal-body">
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <img class="poster w-100 rounded" src="${poster}" alt="Póster de ${serie.name}">
+        </div>
+
+        <div class="col-12 col-md-8">
+          <p class="texto-turquesa">${serie.genres.join(" · ")}</p>
+
+          <p><strong>Puntuación:</strong> ★ ${nota}</p>
+          <p><strong>Estreno:</strong> ${serie.premiered ?? "–"}</p>
+          <p><strong>Idioma:</strong> ${serie.language ?? "–"}</p>
+
+          <div>${serie.summary ?? "Sin resumen"}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn boton" data-bs-dismiss="modal">Cerrar</button>
+    </div>   
+  `
+  modalBootstrap.show()
 }

@@ -100,5 +100,10 @@ body {
 .tarjeta-serie:hover {
   outline: 2px solid var(--rojizo);
   border: 2px solid var(--rojizo);
-
+}
+/* ---------- CORAZONES ---------- */
+.es-favorito,
+.es-favorito:hover {
+  background-color: var(--rojizo);
+  color: white;
 }
