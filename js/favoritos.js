@@ -82,15 +82,12 @@ function calcularMedia() {
   // Si ninguna tiene nota, no se puede dividir entre 0
   if (conNota.length === 0) return "—"
 
-  let suma = 0
-  //Sobre el array de las que tienen nota válida, hacemos la suma de todas
-  conNota.forEach((serie) => {
-    suma = suma + serie.rating.average
-  })
-
-  let media = (suma / conNota.length).toFixed(2)
+  //reduce suma todas las notas: empieza en 0 y en cada vuelta añade la nota de la serie
+  const suma = conNota.reduce((total, serie) => total + serie.rating.average, 0)
 
   //Dividimos entre todas las que haya y nos quedamos con dos decimales
+  let media = (suma / conNota.length).toFixed(2)
+
   return media
 }
 
